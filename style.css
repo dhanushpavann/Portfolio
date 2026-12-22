@@ -85,11 +85,11 @@ article:has(:focus-visible){outline:2px solid #ceb9ff;outline-offset:4px}
 article a:focus-visible{outline:none}
 @media(hover:hover){
  nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}
- article:is(:hover,:focus-within){border-color:#bea6ff66;box-shadow:0 14px 34px #0004,0 0 26px #aa86ff0d}
+ article:not(.upcoming):is(:hover,:focus-within){border-color:#bea6ff66;box-shadow:0 14px 34px #0004,0 0 26px #aa86ff0d}
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
- article{transition:border-color .3s,box-shadow .3s,translate .32s cubic-bezier(.2,.75,.3,1)}
- article:hover{translate:0 -4px}
+ article:not(.upcoming){transition:border-color .3s,box-shadow .3s,translate .32s cubic-bezier(.2,.75,.3,1)}
+ article:not(.upcoming):hover{translate:0 -4px}
  .intro .primary .icon,.cover .expand .icon{transition:transform .38s cubic-bezier(.2,.75,.3,1)}
  .intro .primary:hover .icon{transform:rotate(90deg)}
  .cover:hover .expand .icon{transform:scale(1.16)}
@@ -231,9 +231,6 @@ footer a{color:#e3e2ed}
 .cover{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:1.92;flex:none;border-bottom:1px solid #ffffff0a;background:radial-gradient(ellipse at 48% 46%,var(--center),var(--edge) 88%);cursor:zoom-in}
 .insurance{--center:#6152af;--edge:#1b1739}
 .ai-lad{--center:#25666a;--edge:#0a272b}
-.sentiment{--center:#294a80;--edge:#10182e}
-.sentiment .screens{width:88%;gap:2.8%}
-.sentiment .screens img{width:48.6%}
 .genie{--center:#854354;--edge:#2f1725}
 .screens{position:absolute;width:83%;display:flex;align-items:center;justify-content:center;transition:transform .55s cubic-bezier(.22,.61,.36,1)}
 .screens img{width:100%;display:block;height:auto;border-radius:clamp(5px,.68vw,11px);box-shadow:0 0 0 1px #ffffff24,0 13px 30px #0006}
@@ -285,3 +282,13 @@ dialog::backdrop{background:#040406db;backdrop-filter:blur(8px)}
  .stage img{max-height:100%}
  .gallery-top h3,.gallery-bottom p{font-size:.9rem}
 }
+
+/* Reserved for Capstone Project */
+.upcoming{isolation:isolate;justify-content:center;align-items:center;min-height:clamp(17rem,44vw,26rem);border-color:#373047;background:radial-gradient(ellipse 66% 85% at 50% 125%,#8454df80,transparent),linear-gradient(135deg,#14131f,#0e0d16 55%,#181326)}
+.upcoming:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#b99aff63 .85px,transparent 1px) center / 17px 17px;mask-image:radial-gradient(ellipse at 50% 46%,transparent 16%,#000 84%)}
+.upcoming:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 95% 61% at 50% 124%,transparent 80%,#bb9cfc2b 80.4%,transparent 80.8%,transparent 86%,#bb9cfc22 86.4%,transparent 86.8%,transparent 92%,#bb9cfc17 92.4%,transparent 92.8%,transparent 98%,#bb9cfc0f 98.4%,transparent 98.8%);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
+.teaser{display:grid;justify-items:center;gap:1.2rem;padding:2.5rem 0 3.7rem}
+.teaser h3{font-size:clamp(2rem,3.4vw,3.4rem);letter-spacing:-.055em;line-height:1.1;font-weight:520;background:linear-gradient(115deg,#faf8ff,#cbb8ff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.teaser p{display:flex;align-items:center;gap:.48rem;padding:.38rem .8rem;font-size:.9rem;line-height:1.45;color:#d5c6ff;border:1px solid #c7acff3b;border-radius:50px;background:#bda0ff0b}
+.teaser .icon{width:16px;height:16px}
+@media(max-width:700px){.upcoming{min-height:clamp(13rem,54vw,18rem)}.teaser{padding:2.7rem 0 3.3rem;gap:.88rem}.teaser h3{font-size:clamp(2.05rem,8.5vw,2.8rem)}}
