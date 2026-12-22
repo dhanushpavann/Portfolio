@@ -56,6 +56,7 @@ if ('IntersectionObserver' in window) {
 
 // Load full-size repository images only when a visitor opens the viewer.
 const galleries = {
+  sentiment: ['Logistic regression confusion matrix', 'Random forest confusion matrix', 'Multinomial naive Bayes confusion matrix'],
   insurance: ['Vehicle insurance prediction form', 'Prediction result'],
   'ai-lad': ['Monitoring dashboard', 'Live log stream and threat summary', 'LLM forensic analysis of a flagged event'],
   genie: ['YouTube title generator', 'Title suggestions for a video description']

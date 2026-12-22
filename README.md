@@ -8,7 +8,7 @@ Open `index.html` in a browser. For a local server, run `python3 -m http.server 
 
 ## Editing
 
-- `index.html` contains the copy, links, and project order. The first slot is reserved for Capstone Project.
+- `index.html` contains the copy, links, and project order.
 - `style.css` defines typography, breakpoints, motion preferences, and the screenshot viewer.
 - `app.js` controls the navigation, Hyderabad clock, section reveals, and keyboard-accessible galleries.
 - `sculpture.js` draws the hero in WebGL. It pauses off screen and respects reduced motion. A static image covers browsers without WebGL.
@@ -16,7 +16,7 @@ Open `index.html` in a browser. For a local server, run `python3 -m http.server 
 
 ## Project images
 
-The galleries use screenshots from [Vehicle Insurance](https://github.com/dhanushpavann/Vehicle-Insurance-Project/tree/main/screenshots), [AI-LAD](https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis/tree/main/assets/ss), and [Title Genie](https://github.com/dhanushpavann/TitleGenie/tree/main/yt/app1/static/css/assests).
+The [stock predictor notebook](https://github.com/dhanushpavann/Stock-Sentiment-Analysis-using-News-Headlines/blob/main/Stock_Sentiment_Analysis.ipynb) supplies the three confusion matrices. The other galleries use screenshots from [Vehicle Insurance](https://github.com/dhanushpavann/Vehicle-Insurance-Project/tree/main/screenshots), [AI-LAD](https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis/tree/main/assets/ss), and [Title Genie](https://github.com/dhanushpavann/TitleGenie/tree/main/yt/app1/static/css/assests).
 
 ## Production
 
