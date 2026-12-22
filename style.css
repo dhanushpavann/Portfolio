@@ -84,7 +84,15 @@ h3 .icon,.history .icon{color:#bdbbc8;height:22px;width:22px;transition:color .2
 article:has(:focus-visible){outline:2px solid #ceb9ff;outline-offset:4px}
 article a:focus-visible{outline:none}
 @media(hover:hover){
- article:not(.upcoming):hover{border-color:#ffffff38;box-shadow:0 18px 40px #0003}
+ nav a:hover:after,nav a:focus-visible:after{transform:scaleX(1)}
+ article:not(.upcoming):is(:hover,:focus-within){border-color:#bea6ff66;box-shadow:0 14px 34px #0004,0 0 26px #aa86ff0d}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ article:not(.upcoming){transition:border-color .3s,box-shadow .3s,translate .32s cubic-bezier(.2,.75,.3,1)}
+ article:not(.upcoming):hover{translate:0 -4px}
+ .intro .primary .icon,.cover .expand .icon{transition:transform .38s cubic-bezier(.2,.75,.3,1)}
+ .intro .primary:hover .icon{transform:rotate(90deg)}
+ .cover:hover .expand .icon{transform:scale(1.16)}
  article .cover:hover .screens{transform:scale(1.045)}
  article:hover h3 .icon,.history a:hover .icon{transform:scale(1.1);color:white}
 }
