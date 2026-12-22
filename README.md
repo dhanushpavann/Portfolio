@@ -1,68 +1,25 @@
-<div id="top"></div>
+# Dhanush Pavan · Portfolio
 
+A responsive, single-page portfolio for an AI/ML and MLOps engineer based in Hyderabad. It runs as static HTML, CSS, and JavaScript without a build step.
 
-# Dhanush Pavan
-This is a Minimal Portfolio  built with React and Vite, easy to use 
+## Preview locally
 
+Open `index.html` in a browser. For a local server, run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and open [the local preview](http://127.0.0.1:8080).
 
-<img src="src/images/lighttheme.png" alt="Light Theme Home UI">
-<img src="src/images/darktheme.png" alt="Dark Theme Home UI">
-<img src="src/images/projects.png"  alt="Projects UI">
-<img src="src/images/skills.png" alt="Skills UI">
-<img src="src/images/contact.png" alt="Contact UI">
+## Editing
 
+- `index.html` contains the copy, links, and project order. The first slot is reserved for Capstone Project.
+- `style.css` defines typography, breakpoints, motion preferences, and the screenshot viewer.
+- `app.js` controls the navigation, Hyderabad clock, section reveals, and keyboard-accessible galleries.
+- `sculpture.js` draws the hero in WebGL. It pauses off screen and respects reduced motion. A static image covers browsers without WebGL.
+- `assets/` contains the DP mark, Geist font and license, WebP screenshots, and small card previews. Full-size screenshots load when a gallery opens.
 
-[Live Preview](https://dhanushpavann.netlify.app/)
+## Project images
 
+The galleries use screenshots from [Vehicle Insurance](https://github.com/dhanushpavann/Vehicle-Insurance-Project/tree/main/screenshots), [AI-LAD](https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis/tree/main/assets/ss), and [Title Genie](https://github.com/dhanushpavann/TitleGenie/tree/main/yt/app1/static/css/assests).
 
-## Prerequisites
+## Production
 
-Install NPM or PNPM
-* npm
-  ```sh
-  npm install npm@latest -g
-  ```
- 
-  Or
-  
-* pnpm
-  ```sh
-  npm install -g pnpm
-  ```
+[Portfolio website](https://dhanushpavann.netlify.app/)
 
-
-## How to Setup
-
-1. Clone the repo
-   ```sh
-   git clone https://github.com/dhanushpavann/Portfolio.git
-   ```
-   
-2. Install NPM packages
-   ```sh
-   npm install
-   ```
-   
-3. Start the development server
-   ```sh
-   npm run dev
-   ```
-
-
-
-
-## Build & deploy
-
-1. Generate a full static production build
-   ```sh
-   npm run build
-   ```
-   
-2. Preview the site as it will appear once deployed
-   ```sh
-   npm run preview
-   ```
-
-
-
-<p align="right">(<a href="#top">back to top</a>)</p>
+Run `npm run build` with Node.js 18 or later to copy the site and its assets into `dist/`. The Netlify build settings are in `netlify.toml`. The published folder contains only the static site.

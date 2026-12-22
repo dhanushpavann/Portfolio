@@ -1,15 +1,161 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dhanush Pavan</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08080c">
+  <title>Dhanush Pavan — AI/ML &amp; MLOps Engineer</title>
+  <meta name="description" content="Dhanush Pavan is an AI/ML and MLOps engineer in Hyderabad. Explore his machine learning pipelines, log anomaly detector, and language applications.">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+  <script defer src="sculpture.js"></script>
+  <noscript><style>.art{background:center / contain no-repeat url(assets/form.webp)}</style></noscript>
 </head>
-
-<body>
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.8-.25.8-.56l-.02-2.16c-3.23.7-3.91-1.36-3.91-1.36-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.71 1.25 3.38.95.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.03 11.03 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15 0 1.55-.02 2.8-.02 3.18 0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.8 1.5a1.7 1.7 0 0 1 1.7 1.7v17.6a1.7 1.7 0 0 1-1.7 1.7H3.2a1.7 1.7 0 0 1-1.7-1.7V3.2a1.7 1.7 0 0 1 1.7-1.7zM6.3 4.35a1.91 1.91 0 1 0 0 3.82 1.91 1.91 0 0 0 0-3.82zM4.65 19.5h3.28V9.45H4.65zm5.44-10.05V19.5h3.25v-5.2c0-1.32.25-2.62 1.9-2.62 1.61 0 1.64 1.51 1.64 2.7v5.12h3.26v-5.77c0-2.83-.61-4.54-3.64-4.54-1.39 0-2.56.76-3.04 1.56h-.05v-1.3z" fill-rule="evenodd"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.2" y="4.5" width="19.6" height="15" rx="3.1"/><path d="m3 6.4 7.7 5.8c.8.6 1.8.6 2.6 0L21 6.4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.4-8 12-8 12s-8-6.6-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 2 10 5.5L12 13 2 7.5Zm-10 10L12 17.5 22 12M2 16.5 12 22l10-5.5"/></symbol>
+    <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 3l-4 18"/></symbol>
+    <symbol id="cloud" viewBox="0 0 24 24"><path d="M7 19a6.5 6.5 0 1 1 11-8.7A4.4 4.4 0 1 1 18 19Z"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img width="44" height="34" src="assets/mark.svg" alt="">Dhanush Pavan</a>
+      <nav id="menu" aria-label="Main">
+        <a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      </nav>
+      <a class="pill contact" aria-label="Get in touch" href="#contact"><svg class="icon"><use href="#mail"/></svg><span>Get in touch</span></a>
+      <button id="menu-toggle" type="button" aria-label="Open navigation" aria-controls="menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <div class="place enter"><svg class="icon"><use href="#pin"/></svg>Hyderabad, India<span class="sep"></span><span id="time">IST</span></div>
+        <h1 id="title" class="enter">AI/ML &amp; MLOps<br><span class="ink">Engineer.</span></h1>
+        <p class="enter">I build reproducible ML pipelines and test new models against the versions they’re meant to replace.</p>
+        <div class="actions enter">
+          <a class="pill primary" href="#projects"><svg class="icon"><use href="#grid"/></svg>View projects</a>
+          <span class="v-rule"></span>
+          <a class="social" href="https://github.com/dhanushpavann" target="_blank" rel="noopener" aria-label="GitHub profile"><svg class="icon"><use href="#github"/></svg></a>
+          <a class="social" href="https://www.linkedin.com/in/dhanush-pavan" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg class="icon"><use href="#linkedin"/></svg></a>
+        </div>
+      </div>
+      <div class="visual">
+        <div class="art"><canvas aria-hidden="true" width="900" height="820"></canvas></div>
+        <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" fill="currentColor" d="M8 5v14l11-7Z"/></svg>
+        </button>
+      </div>
+    </section>
+    <section class="wrap work" id="projects" aria-labelledby="projects-h">
+      <div class="section-head"><h2 id="projects-h">Selected projects<span>.</span></h2>
+        <a class="all-repos" href="https://github.com/dhanushpavann?tab=repositories" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg><span>All repositories</span></a>
+      </div>
+      <div class="projects">
+        <article class="upcoming" data-reveal>
+          <div class="teaser">
+            <h3>Capstone Project</h3>
+            <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6v5.6l3.6 2"/></svg>Coming soon</p>
+          </div>
+        </article>
+        <article data-reveal>
+          <button class="cover insurance" type="button" data-gallery="insurance" aria-label="View Vehicle Insurance images" aria-haspopup="dialog">
+            <span class="screens"><img src="assets/insurance1-thumb.webp" alt=""></span>
+            <span class="expand"><svg class="icon"><use href="#expand"/></svg></span>
+          </button>
+          <div class="copy">
+            <h3><a href="https://github.com/dhanushpavann/Vehicle-Insurance-Project" target="_blank" rel="noopener">Vehicle Insurance MLOps Pipeline<svg class="icon"><use href="#github"/></svg></a></h3>
+            <p>Predicts who’s likely to respond to an insurance offer. The pipeline compares F1 scores, saves approved models to S3, and serves predictions through FastAPI.</p>
+            <ul class="tags"><li>scikit-learn</li><li>FastAPI</li><li>MongoDB</li><li>AWS S3</li></ul>
+          </div>
+        </article>
+        <article data-reveal>
+          <button class="cover ai-lad" type="button" data-gallery="ai-lad" aria-label="View AI-LAD images" aria-haspopup="dialog">
+            <span class="screens"><img loading="lazy" src="assets/ai-lad1-thumb.webp" alt=""></span>
+            <span class="expand"><svg class="icon"><use href="#expand"/></svg></span>
+          </button>
+          <div class="copy">
+            <h3><a href="https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis" target="_blank" rel="noopener">AI-LAD · Log Anomaly Detector<svg class="icon"><use href="#github"/></svg></a></h3>
+            <p>Monitors live logs and flags unusual events using rules and an Isolation Forest. An optional LLM turns flagged entries into forensic summaries for investigation.</p>
+            <ul class="tags"><li>Python</li><li>TF-IDF</li><li>Isolation Forest</li><li>OpenRouter</li></ul>
+          </div>
+        </article>
+        <article data-reveal>
+          <button class="cover genie" type="button" data-gallery="genie" aria-label="View Title Genie images" aria-haspopup="dialog">
+            <span class="screens"><img loading="lazy" src="assets/genie1-thumb.webp" alt=""></span>
+            <span class="expand"><svg class="icon"><use href="#expand"/></svg></span>
+          </button>
+          <div class="copy">
+            <h3><a href="https://github.com/dhanushpavann/TitleGenie" target="_blank" rel="noopener">Title Genie<svg class="icon"><use href="#github"/></svg></a></h3>
+            <p>Turns a video description into a suggested YouTube title. A Django view builds the prompt, sends it to Gemini, and returns the generated title to the page.</p>
+            <ul class="tags"><li>Django</li><li>Gemini</li><li>Python</li><li>CSS</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap split" id="about" data-reveal>
+      <h2>About me<span>.</span></h2>
+      <div class="about-text">
+        <p>I’m Dhanush Pavan, an AI/ML engineer based in Hyderabad. I graduated in July 2026 with a B.Tech in Artificial Intelligence and Machine Learning.</p>
+        <p>My favorite part of ML is turning a notebook into something people can use. I’ve built a web app for insurance predictions and a desktop tool that helps explain unusual log entries.</p>
+      </div>
+    </section>
+    <section class="wrap split" id="skills" data-reveal>
+      <h2>Skills<span>.</span></h2>
+      <dl class="skills-list">
+        <div><dt><svg class="icon"><use href="#layers"/></svg>AI / ML</dt><dd>Python, scikit-learn, pandas, NumPy, NLTK, Gemini</dd></div>
+        <div><dt><svg class="icon"><use href="#code"/></svg>Full-stack</dt><dd>React, JavaScript, FastAPI, Flask, Django, Streamlit, MongoDB</dd></div>
+        <div><dt><svg class="icon"><use href="#cloud"/></svg>DevOps &amp; cloud</dt><dd>Docker, Kubernetes, AWS S3, GitHub Actions, Prometheus, Grafana</dd></div>
+        <div><dt><svg class="icon"><use href="#terminal"/></svg>Tools</dt><dd>Git, Jupyter, DVC, MLflow, Minikube, Vite</dd></div>
+      </dl>
+    </section>
+    <section class="wrap split" id="experience" data-reveal>
+      <h2>Project<br> experience<span>.</span></h2>
+      <div class="history">
+        <a href="https://github.com/dhanushpavann/Prometheus-Grafana-Minikube" target="_blank" rel="noopener">
+          <h3>Monitoring on Kubernetes</h3><p>Containerized a Flask app on Minikube and connected its metrics to Prometheus and Grafana dashboards.</p><svg class="icon"><use href="#github"/></svg>
+        </a>
+        <a href="https://github.com/dhanushpavann/Compelte-ML-PipeLine" target="_blank" rel="noopener">
+          <h3>Reproducible SMS spam classification</h3><p>Built a five-stage DVC pipeline for training a random forest on text messages and tracking evaluation metrics with DVCLive.</p><svg class="icon"><use href="#github"/></svg>
+        </a>
+        <a href="https://github.com/dhanushpavann/Experiments-with-MLFlow-" target="_blank" rel="noopener">
+          <h3>Experiment tracking with MLflow</h3><p>Compared manual and automatic logging, tracked runs locally and on DagsHub, and used nested runs to tune model parameters.</p><svg class="icon"><use href="#github"/></svg>
+        </a>
+      </div>
+    </section>
+    <section class="outro" id="contact" data-reveal>
+      <div class="wrap">
+        <h2>Let’s <span class="ink">connect.</span></h2>
+        <div class="actions">
+          <a class="pill primary" href="https://www.linkedin.com/in/dhanush-pavan" target="_blank" rel="noopener"><svg class="icon"><use href="#linkedin"/></svg>LinkedIn</a>
+          <a class="pill" href="https://github.com/dhanushpavann" target="_blank" rel="noopener"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© <span id="year">2026</span> Dhanush Pavan</span><a href="#top">Back to top</a></footer>
+  <dialog aria-labelledby="gallery-title" id="gallery">
+    <div class="viewer">
+      <div class="gallery-top"><h3 id="gallery-title"></h3>
+        <button class="dismiss" type="button" autofocus aria-label="Close images"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div class="stage"><button class="zoom" aria-label="Zoom in" type="button"><img id="detail" alt=""></button></div>
+      <div class="gallery-bottom">
+        <p id="caption" aria-live="polite"></p>
+        <div class="thumbs" role="group" aria-label="Choose image"></div>
+      </div>
+    </div>
+  </dialog>
 </body>
-
 </html>

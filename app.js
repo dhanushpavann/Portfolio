@@ -1,0 +1,117 @@
+const get = selector => document.querySelector(selector);
+const timeFormat = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit'});
+function showTime() {
+  get('#time').textContent = timeFormat.format(new Date()) + ' IST';
+}
+showTime();
+setInterval(showTime, 10000);
+get('#year').textContent = new Date().getFullYear();
+
+const menu = get('#menu'), toggle = get('#menu-toggle');
+function setMenu(open) {
+  menu.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+  toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+document.addEventListener('click', event => {
+  if (!toggle.contains(event.target)) setMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!menu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+});
+matchMedia('(max-width:880px)').addEventListener('change', () => setMenu(false));
+const header = get('header');
+const sections = [...menu.querySelectorAll('a')].map(link => [link, get(link.hash)]);
+function updateNavigation() {
+  header.classList.toggle('raised', scrollY > 4);
+  const line = header.offsetHeight + 75;
+  for (const [link, section] of sections) {
+    const box = section.getBoundingClientRect();
+    if (box.top <= line && box.bottom > line && scrollY+innerHeight < document.documentElement.scrollHeight-5)
+      link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+}
+addEventListener('scroll', updateNavigation, {passive:true});
+addEventListener('resize', updateNavigation);
+updateNavigation();
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+        reveal.unobserve(entry.target);
+      }
+    }
+  }, {threshold:0.025});
+  document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
+}
+
+// Load full-size repository images only when a visitor opens the viewer.
+const galleries = {
+  insurance: ['Vehicle insurance prediction form', 'Prediction result'],
+  'ai-lad': ['Monitoring dashboard', 'Live log stream and threat summary', 'LLM forensic analysis of a flagged event'],
+  genie: ['YouTube title generator', 'Title suggestions for a video description']
+};
+const gallery = get('#gallery');
+const detail = get('#detail');
+const thumbs = get('.thumbs');
+let galleryKey, currentImage;
+const stage = get('.stage');
+const zoom = get('.zoom');
+function changeZoom(on) {
+  stage.classList.toggle('enlarged',on);
+  zoom.setAttribute('aria-label',on?'Zoom out':'Zoom in');
+  if(on) {
+    stage.scrollLeft=(stage.scrollWidth-stage.clientWidth)/2;
+    stage.scrollTop=(stage.scrollHeight-stage.clientHeight)/2;
+  }
+}
+zoom.addEventListener('click',()=>changeZoom(!stage.classList.contains('enlarged')));
+function showImage(index) {
+  changeZoom(false);
+  const items = galleries[galleryKey];
+  currentImage = (index + items.length) % items.length;
+  detail.src = 'assets/' + galleryKey + (currentImage+1) + '.webp';
+  detail.alt = items[currentImage];
+  get('#caption').textContent = detail.alt;
+  [...thumbs.children].forEach((button,i)=>button.setAttribute('aria-pressed',i===currentImage));
+}
+for (const button of document.querySelectorAll('[data-gallery]')) {
+  button.addEventListener('click', () => {
+    galleryKey=button.dataset.gallery;
+    get('#gallery-title').textContent=button.closest('article').querySelector('h3').textContent;
+    thumbs.replaceChildren();
+    galleries[galleryKey].forEach((label,index) => {
+      const thumb=document.createElement('button');
+      const img=document.createElement('img');
+      img.src='assets/'+galleryKey+(index+1)+'.webp';
+      img.alt='';
+      thumb.type='button';
+      thumb.setAttribute('aria-label', label);
+      thumb.addEventListener('click',()=>showImage(index));
+      thumb.append(img);
+      thumbs.append(thumb);
+    });
+    showImage(0);
+    gallery.showModal();
+  });
+}
+get('.dismiss').addEventListener('click',()=>gallery.close());
+gallery.addEventListener('click',event=>{
+  if (event.target===gallery) gallery.close();
+});
+gallery.addEventListener('keydown',event=>{
+  if (event.key==='ArrowLeft' || event.key==='ArrowRight') {
+    event.preventDefault();
+    showImage(currentImage+(event.key==='ArrowLeft'?-1:1));
+    if (thumbs.contains(document.activeElement)) thumbs.children[currentImage].focus();
+  }
+});
