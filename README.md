@@ -1,29 +1,38 @@
-# Dhanush Pavan · Portfolio
+# Dhanush Pavan · AI/ML & MLOps
 
-A responsive, single-page portfolio for an AI/ML and MLOps engineer based in Hyderabad. It runs as static HTML, CSS, and JavaScript without a build step.
+[Live portfolio](https://dhanushpavann.netlify.app/) · [Version history](https://github.com/dhanushpavann/Portfolio/tags) · [MIT license](LICENSE)
 
-## Preview locally
+My portfolio runs on HTML, CSS and JavaScript. WebGL draws the particle field, and Canvas animates the intro, neural network and robotic arm. Tap, scroll or press a key to skip the intro. The site also respects reduced motion.
 
-Open `index.html` in a browser. For a local server, run `python3 -m http.server 8080 --bind 127.0.0.1` in this directory and open [the local preview](http://127.0.0.1:8080).
+## Run locally
 
-## Editing
+```sh
+git clone https://github.com/dhanushpavann/Portfolio.git
+cd Portfolio
+python3 -m http.server 8080 --bind 127.0.0.1
+```
 
-- `index.html` contains the copy, links, and project order. The first slot is reserved for Capstone Project.
-- `style.css` defines typography, breakpoints, motion preferences, and the screenshot viewer.
-- `app.js` controls the navigation, Hyderabad clock, section reveals, and keyboard-accessible galleries.
-- `sculpture.js` animates the WebGL particle field and the Canvas diagrams in Projects, About, Skills, Project experience and Contact. Animations respect reduced motion, the pause button and tab visibility.
-- `assets/` contains the DP mark, Geist font and license, WebP screenshots, small card previews and icon license notices. Full-size screenshots load when a gallery opens.
+Open [localhost:8080](http://127.0.0.1:8080). You can also open `index.html` directly without installing anything.
 
-## Project images
+## Make it yours
 
-The galleries use screenshots from [Vehicle Insurance](https://github.com/dhanushpavann/Vehicle-Insurance-Project/tree/main/screenshots), [AI-LAD](https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis/tree/main/assets/ss), and [Title Genie](https://github.com/dhanushpavann/TitleGenie/tree/main/yt/app1/static/css/assests).
+Fork the repo and clone your fork if you plan to publish your own version.
 
-## Versions
+| What to change | Where to edit |
+| --- | --- |
+| Name, metadata, bio, skills, projects and social links | [index.html](index.html) |
+| Colors, typography and responsive layout | [style.css](style.css), starting with `:root` |
+| Local clock and gallery captions | [app.js](app.js), under `timeFormat`, `showTime` and `galleries` |
+| Logo, particles and diagrams | [assets/mark.svg](assets/mark.svg) and [sculpture.js](sculpture.js) |
 
-Browse [v1.5](https://github.com/dhanushpavann/Portfolio/tree/v1.5), [v1.6](https://github.com/dhanushpavann/Portfolio/tree/v1.6), [v1.7](https://github.com/dhanushpavann/Portfolio/tree/v1.7) or [v1.8](https://github.com/dhanushpavann/Portfolio/tree/v1.8) on GitHub. To preview a version locally, download its ZIP, extract it and open the index.html file.
+**Intro branding** — The animated name and role are vector outlines in `entrancePainter` in `app.js`. To skip the personalized intro, remove the canvas with `id="arrival"` from `index.html`. The DP monogram on the About chip is drawn separately in `sculpture.js`.
 
-## Production
+**Project images** — Match the card’s `data-gallery` value to its key in `galleries`. For example, `insurance` uses `assets/insurance1-thumb.webp` for the cover and `assets/insurance1.webp`, `assets/insurance2.webp` for the slides. Add one caption per slide, in order.
 
-[Portfolio website](https://dhanushpavann.netlify.app/)
+## Deploy on Netlify
 
-Run `npm run build` with Node.js 18 or later to copy the site and its assets into `dist/`. The Netlify build settings are in `netlify.toml`. The published folder contains only the static site.
+Import your fork into Netlify and select `main` as the production branch. [netlify.toml](netlify.toml) runs `npm run build` and publishes `dist/`. Push changes to that branch to redeploy. Edit the source files because each build replaces `dist/`.
+
+## Credits
+
+Screenshots come from [Vehicle Insurance](https://github.com/dhanushpavann/Vehicle-Insurance-Project/tree/main/screenshots), [AI-LAD](https://github.com/dhanushpavann/AI-LAD-Lightweight-Log-Anomaly-Detection-System-with-Hybrid-Detection-and-LLM---Assisted-Analysis/tree/main/assets/ss) and [Title Genie](https://github.com/dhanushpavann/TitleGenie/tree/main/yt/app1/static/css/assests). Keep the [license](LICENSE), [Geist license](assets/geist-license.txt) and [icon notices](assets/icon-notices.txt) with your copy.

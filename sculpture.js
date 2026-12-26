@@ -207,9 +207,11 @@
     }
     frame=requestAnimationFrame(tick);
   }
+  const arrival=document.getElementById('arrival');
+  arrival?.addEventListener('handoff',sync,{once:true});
   function sync(){
     cancelAnimationFrame(frame);frame=0;
-    if(!document.hidden&&!dialog.open&&!paused){last=performance.now();frame=requestAnimationFrame(tick)}
+    if(!document.hidden&&!dialog.open&&!paused&&!(arrival?.isConnected&&!arrival.classList.contains('handoff'))){last=performance.now();frame=requestAnimationFrame(tick)}
     control.title=paused?'Play animation':'Pause animation';
     control.setAttribute('aria-label',control.title);control.classList.toggle('still',paused);
   }

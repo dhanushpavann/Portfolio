@@ -11,9 +11,10 @@
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
   <script defer src="sculpture.js"></script>
-  <noscript><style>.art{background:center / contain no-repeat url(assets/form.webp)}</style></noscript>
+  <noscript><style>#arrival{display:none}.art{background:center / contain no-repeat url(assets/form.webp)}</style></noscript>
 </head>
 <body id="top">
+  <canvas id="arrival" aria-hidden="true"></canvas>
   <canvas id="flow" aria-hidden="true"></canvas>
   <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
           <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" fill="currentColor" d="M8 5v14l11-7Z"/></svg>

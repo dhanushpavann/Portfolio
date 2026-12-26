@@ -474,3 +474,13 @@ header.raised{background:#0c0b12e6}
 [data-drawing="network"]{position:absolute;width:78%;max-width:390px;height:27%;top:7%;left:50%;translate:-50% 0}
 @media(max-width:700px){.upcoming{min-height:clamp(17.5rem,65vw,22rem)}}
 @media(max-width:520px){#experience .caption-art{display:block}#experience .caption-art br{display:none}#experience canvas{width:min(100%,300px);margin:1.3rem auto 0}}
+
+/* Keep the hero entrance in sync with the opening title. */
+#arrival{position:fixed;inset:0;width:100%;height:100%;z-index:1000;background:#09090d;touch-action:pan-y pinch-zoom}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes bypass{to{visibility:hidden;pointer-events:none}}
+ #arrival:not(.playing){animation:bypass 0s 3s forwards}
+ body:has(#arrival.playing:not(.handoff)) :is(.enter,.visual,#flow,.reveal){animation-play-state:paused}
+ body:has(#arrival.playing) .brand img{opacity:0}
+}
+@media(prefers-reduced-motion:reduce){#arrival{display:none}}
