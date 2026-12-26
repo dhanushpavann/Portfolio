@@ -100,11 +100,9 @@ article a:focus-visible{outline:none}
 .split{display:grid;grid-template-columns:37% minmax(0,1fr);gap:4%;padding-block:clamp(5rem,8vw,8rem)}
 .about-text p:first-child{font-size:clamp(1.5rem,2.02vw,1.96rem);line-height:1.4;letter-spacing:-.033em;text-wrap:pretty}
 .about-text p+p{font-size:1.14rem;margin-top:1.6rem;max-width:40rem}
-.skills-list>div{display:grid;grid-template-columns:31% 1fr;gap:4%;align-items:baseline}
 .skills-list>div+div,.history a+a{margin-top:1.8rem;padding-top:1.8rem;border-top:1px solid var(--line)}
 dt{font-size:1.16rem;line-height:1.4;font-weight:510;letter-spacing:-.025em;gap:.8rem}
 .skills-list dt span{font-size:1.08rem;line-height:1}
-.skills-list dd span{white-space:nowrap}
 .history a{display:block;position:relative;padding-right:3.5rem}
 .history h3{font-size:1.38rem;transition:color .25s}
 .history a:hover h3{color:var(--lilac)}
@@ -123,7 +121,6 @@ footer a{color:#e3e2ed}
  h1{font-size:6.45vw}
  .intro p{max-width:44vw}
  .split{grid-template-columns:31% 1fr}
- .skills-list>div{grid-template-columns:36% 1fr}
  .projects{gap:1.25rem}
 }
 @media(max-width:880px){
@@ -179,7 +176,6 @@ footer a{color:#e3e2ed}
  .copy p{margin:.83rem 0 1.15rem}
  .split{padding-block:3.6rem;gap:1.85rem}
  .about-text p:first-child{font-size:1.35rem}
- .skills-list>div{display:block}
  dt{margin-bottom:.55rem;font-size:1.13rem;gap:.65rem}
  .skills-list>div+div,.history a+a{margin-top:1.45rem;padding-top:1.45rem}
  .history h3{font-size:1.19rem;padding-right:2rem}
@@ -304,8 +300,8 @@ footer{padding-right:3.2rem}
  .skills-list dt span{transition:transform .3s}
  .skills-list>div:hover dt span{transform:translateY(-2px) scale(1.1)}
  .skills-list>div:hover dt{color:#c9b3ff}
- .skills-list .reveal:nth-child(even),.history .reveal:nth-child(even){animation-delay:60ms}
- .outro.reveal .actions{animation:arrive .62s .1s ease-out backwards}
+ .history .reveal:nth-child(even){animation-delay:60ms}
+
  .ink{background-size:180% 100%;animation:light 7s ease-in-out infinite alternate}
  @keyframes light{to{background-position:100% 50%}}
  body:has(.motion.still) .ink,body:has(dialog[open]) .ink{animation-play-state:paused}
@@ -359,7 +355,7 @@ header.raised{background:#0c0b12e6}
  .mesh .packet:nth-of-type(3){animation-delay:-2.2s}
  .upcoming.reveal .core{animation:activity 1.08s ease-in-out -.2s infinite}
  article.reveal{animation-name:lift}
- .skills-list .reveal,.history .reveal{animation-name:row}
+ .history .reveal{animation-name:row}
  .skills-list>div+div,.history a+a{position:relative;border-color:transparent}
  .skills-list>div+div:before,.history a+a:before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,#504360,var(--line) 36%);transform-origin:left}
  .skills-list .reveal:before,.history .reveal:before{animation:connect .75s ease-out backwards}
@@ -369,7 +365,7 @@ header.raised{background:#0c0b12e6}
  nav.open a:nth-of-type(3){animation-delay:.08s}
  nav.open a:nth-of-type(4){animation-delay:.12s}
  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
-  @keyframes emerge{from{transform:perspective(900px) translateY(24px) rotateX(4deg) scale(.97);opacity:.72}to{transform:perspective(900px) translateY(0) rotateX(0) scale(1);opacity:1}}
+  @keyframes emerge{from{transform:perspective(900px) translateY(34px) rotateX(5deg) scale(.94);opacity:.52}75%{transform:perspective(900px) translateY(-2px) rotateX(0) scale(1.005);opacity:1}to{transform:perspective(900px) translateY(0) rotateX(0) scale(1);opacity:1}}
   @keyframes drift{from{translate:0 2.4%;scale:.97}to{translate:0 -2.4%;scale:1}}
   @keyframes floatTitle{from{translate:0 12px}to{translate:0 -7px}}
   @keyframes horizon{from{translate:0 7%;opacity:.5}to{translate:0 -3%;opacity:1}}
@@ -381,4 +377,64 @@ header.raised{background:#0c0b12e6}
   .trace.reveal .signal{animation:send linear both;animation-timeline:--trace;animation-range:cover 0% cover 75%}
  }
  body:has(.motion.still) :is(.mesh *, .trace .signal,.projects article.reveal,.screens,.split h2,.upcoming:after),body:has(dialog[open]) .mesh *{animation-play-state:paused}
+}
+
+/* A scan-friendly directory of skills with room for the full labels. */
+#skills{grid-template-columns:25% minmax(0,1fr);gap:5%}
+#skills h2{position:sticky;top:calc(var(--bar) + 2.1rem);align-self:start}
+.skills-list{container-type:inline-size;min-width:0}
+.skills-list dt{margin:0 0 1.1rem;line-height:1.35}
+.skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem .9rem;padding:0;list-style:none}
+.skill{display:flex;align-items:center;gap:.66rem;min-width:0;color:#d4d1df;font-size:.96rem;line-height:1.3;letter-spacing:-.016em;font-weight:450}
+.mark{display:grid;grid-template:100% / 100%;place-items:center;width:2.38rem;aspect-ratio:1;flex:none;color:#c4afff;background:linear-gradient(145deg,#c2a6ff12,#997ae308);border:1px solid #cbb9ff17;border-radius:12px}
+.mark svg{display:block;width:61%;height:61%;fill:currentColor}
+@media(max-width:880px){
+ #skills{grid-template-columns:minmax(0,1fr);gap:2rem}
+ #skills h2{position:static}
+}
+@container (min-width:53.25rem){
+ .skills-list dd:has(li:nth-child(5):last-child) .skill-grid,
+ .skills-list dd:has(li:nth-child(10):last-child) .skill-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@container (max-width:43rem){
+ .skill-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (max-width:32rem){
+ .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.72rem .62rem}
+ .skill{gap:.49rem;font-size:.915rem}
+ .mark{width:2.12rem;border-radius:10px}
+}
+@container (max-width:21rem){
+ .skill{gap:.38rem;font-size:.86rem}
+ .mark{width:1.88rem}
+}
+@container (max-width:18rem){
+ .skill{font-size:.82rem}
+ .skill-grid{column-gap:.38rem}
+}
+@media(hover:hover) and (pointer:fine){
+ .skill{transition:color .2s}
+ .mark{transition:background-color .26s,border-color .26s,box-shadow .26s,color .26s,transform .3s cubic-bezier(.2,.82,.34,1.5)}
+ .skill:hover{color:#fff}
+ .skill:hover .mark{transform:translateY(-3px) rotate(-5deg) scale(1.08);border-color:#c0a4ff69;color:#e1d3ff;background-color:#9775fc19;box-shadow:0 4px 18px #9978ff20}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes popIn{
+  0%{opacity:0;translate:0 13px;scale:.9}
+  56%{opacity:1;translate:0 -1px;scale:1.023}
+  80%{translate:0 0;scale:.996}
+  100%{opacity:1;translate:0 0;scale:1}
+ }
+ @keyframes bloom{
+  0%{opacity:0;transform:scale(.5) rotate(-12deg)}
+  58%{opacity:1;transform:scale(1.13) rotate(2deg)}
+  100%{transform:scale(1)}
+ }
+ .skills-list .reveal{animation:none}
+ .skills-list .reveal dt{animation:row .46s ease-out backwards}
+ .pop{animation:popIn .48s var(--lag,0ms) cubic-bezier(.22,.66,.35,1) backwards}
+ .pop .mark svg{animation:bloom .48s calc(var(--lag,0ms) + 35ms) ease-out backwards}
+ .tags .pop{animation-duration:.4s}
+ dialog[open]{animation:popIn .34s ease-out backwards}
+ body:has(.motion.still) :is(.pop,.mark svg,.skills-list dt,dialog){animation:none}
 }

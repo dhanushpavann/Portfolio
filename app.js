@@ -89,6 +89,17 @@ if ('IntersectionObserver' in window) {
     }
   }, {threshold:0.025});
   document.querySelectorAll('.section-head, .trace, article[data-reveal], .split h2, .about-text, .skills-list>div, .history a, .outro, footer').forEach(el => reveal.observe(el));
+  // Stagger only elements entering together. Text stays visible without JS.
+  const pop = new IntersectionObserver(entries=>{
+    let index=0;
+    for (const {isIntersecting,target} of entries) {
+      if (!isIntersecting) continue;
+      pop.unobserve(target);
+      target.style.setProperty('--lag',Math.min(index++,5)*42+'ms');
+      target.classList.add('pop');
+    }
+  },{threshold:0});
+  document.querySelectorAll('.skill,.tags li,.history .icon,.outro .pill').forEach(item=>pop.observe(item));
 }
 
 // Load full-size repository images only when a visitor opens the viewer.
