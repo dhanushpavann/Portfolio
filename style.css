@@ -304,9 +304,81 @@ footer{padding-right:3.2rem}
  .skills-list dt span{transition:transform .3s}
  .skills-list>div:hover dt span{transform:translateY(-2px) scale(1.1)}
  .skills-list>div:hover dt{color:#c9b3ff}
- .projects .reveal:nth-child(even),.skills-list .reveal:nth-child(even),.history .reveal:nth-child(even){animation-delay:60ms}
+ .skills-list .reveal:nth-child(even),.history .reveal:nth-child(even){animation-delay:60ms}
  .outro.reveal .actions{animation:arrive .62s .1s ease-out backwards}
  .ink{background-size:180% 100%;animation:light 7s ease-in-out infinite alternate}
  @keyframes light{to{background-position:100% 50%}}
  body:has(.motion.still) .ink,body:has(dialog[open]) .ink{animation-play-state:paused}
+}
+
+/* The progress line follows the page, the inset highlight follows the reader. */
+header{transition:background-color .32s,border-color .32s}
+header.raised{background:#0c0b12e6}
+.progress{transform:translateX(-100%);background:linear-gradient(90deg,#674cc5,#ab8bff 90%,#dfcfff)}
+.progress:after{content:'';position:absolute;right:0;top:-1px;width:4px;height:3px;border-radius:50%;background:#e6dcff;box-shadow:0 0 8px 1px #bc92ff}
+.tracker{display:none}
+@media(min-width:881px){
+ nav{isolation:isolate;padding-inline:10px}
+ nav:before,.tracker{position:absolute;pointer-events:none;border-radius:40px;z-index:-1}
+ nav:before{content:'';inset:0 -9px;background:#ffffff06;border:1px solid #ffffff1a;transition:background .3s,border-color .3s}
+ header.raised nav:before,nav:hover:before{background:#ffffff07;border-color:#cdbbff24}
+ nav a:after{display:none}
+ .tracker{display:block;top:5px;bottom:5px;left:0;opacity:0;border:1px solid #c7acff26;background:linear-gradient(#cdbaff0b,#a386ff20);transition:transform .36s cubic-bezier(.2,.8,.2,1),width .32s,opacity .18s}
+ .tracker.on{opacity:1}
+ .tracker:after{content:'';position:absolute;bottom:-1px;left:32%;right:32%;height:1px;background:linear-gradient(90deg,transparent,#e4d5ff,transparent);box-shadow:0 -1px 9px #af87ff70}
+ nav a{transition:color .18s}
+ nav a[aria-current]{color:#e1d6ff}
+}
+@media(max-width:880px){
+ nav.open a{transition:color .2s}
+ nav a[aria-current]{color:#d8c7ff}
+}
+.work,.split,.outro{position:relative}
+.trace{position:absolute;left:0;top:-1px;transform:translateY(-50%);width:clamp(122px,15vw,204px);height:auto;pointer-events:none}
+.outro .trace{left:max(var(--gutter),50% - 616px)}
+.signal,.packet{stroke:#dfcaff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:12 108;stroke-dashoffset:15}
+.trace.reveal{animation:none}
+.teaser{position:relative;translate:0 10px}
+.mesh{position:absolute;top:0;left:50%;transform:translate(-50%,-44%);width:clamp(110px,12.5vw,180px);height:auto;mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
+.mesh .packet{stroke-width:2;stroke:#cfb8ff}
+.mesh .core{transform-origin:125px 42px}
+@media(max-width:700px){
+ .mesh{width:clamp(96px,26vw,128px);transform:translate(-50%,-28%)}
+ .teaser{translate:0 8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes send{from{stroke-dashoffset:14}to{stroke-dashoffset:-103}}
+ @keyframes activity{0%,40%,100%{transform:scale(.8);opacity:.45}15%{transform:scale(1.5);opacity:1}}
+ @keyframes lift{from{opacity:0;transform:translateY(26px) scale(.98)}}
+ @keyframes row{from{opacity:0;transform:translateX(14px)}}
+ @keyframes connect{from{transform:scaleX(0);opacity:.1}to{transform:scaleX(1);opacity:1}}
+ @keyframes cursor{0%,38%{opacity:0;transform:translateY(-.22em)}60%{opacity:1;transform:translateY(.02em)}80%{opacity:.45}100%{opacity:1;transform:none}}
+ .trace.reveal .signal{animation:send 1.2s cubic-bezier(.4,0,.22,1) both}
+ .upcoming.reveal .packet{animation:send 3.25s linear infinite}
+ .mesh .packet:nth-of-type(2){animation-delay:-1.1s}
+ .mesh .packet:nth-of-type(3){animation-delay:-2.2s}
+ .upcoming.reveal .core{animation:activity 1.08s ease-in-out -.2s infinite}
+ article.reveal{animation-name:lift}
+ .skills-list .reveal,.history .reveal{animation-name:row}
+ .skills-list>div+div,.history a+a{position:relative;border-color:transparent}
+ .skills-list>div+div:before,.history a+a:before{content:'';position:absolute;top:-1px;left:0;right:0;height:1px;background:linear-gradient(90deg,#504360,var(--line) 36%);transform-origin:left}
+ .skills-list .reveal:before,.history .reveal:before{animation:connect .75s ease-out backwards}
+ .section-head.reveal h2 span,.split h2.reveal span{display:inline-block;animation:cursor .78s ease-out backwards}
+ nav.open a{animation:row .29s ease-out backwards}
+ nav.open a:nth-of-type(2){animation-delay:.04s}
+ nav.open a:nth-of-type(3){animation-delay:.08s}
+ nav.open a:nth-of-type(4){animation-delay:.12s}
+ @supports (animation-timeline:view()) and (animation-range:entry 0% entry 100%){
+  @keyframes emerge{from{transform:perspective(900px) translateY(24px) rotateX(4deg) scale(.97);opacity:.72}to{transform:perspective(900px) translateY(0) rotateX(0) scale(1);opacity:1}}
+  @keyframes drift{from{translate:0 2.4%;scale:.97}to{translate:0 -2.4%;scale:1}}
+  @keyframes floatTitle{from{translate:0 12px}to{translate:0 -7px}}
+  @keyframes horizon{from{translate:0 7%;opacity:.5}to{translate:0 -3%;opacity:1}}
+  .projects article.reveal{animation:emerge linear both;animation-timeline:view();animation-range:entry 0% entry 61%}
+  .projects .screens{animation:drift linear both;animation-timeline:view()}
+  .upcoming:after{animation:horizon linear both;animation-timeline:view()}
+  .split h2{align-self:start;animation:floatTitle linear both;animation-timeline:view()}
+  .trace{view-timeline-name:--trace}
+  .trace.reveal .signal{animation:send linear both;animation-timeline:--trace;animation-range:cover 0% cover 75%}
+ }
+ body:has(.motion.still) :is(.mesh *, .trace .signal,.projects article.reveal,.screens,.split h2,.upcoming:after),body:has(dialog[open]) .mesh *{animation-play-state:paused}
 }

@@ -29,19 +29,55 @@ document.addEventListener('focusin', event => {
 matchMedia('(max-width:880px)').addEventListener('change', () => setMenu(false));
 const header = get('header');
 const sections = [...menu.querySelectorAll('a')].map(link => [link, get(link.hash)]);
+const tracker=get('.tracker');
+const progress=get('.progress');
+const desktop=matchMedia('(min-width:881px)');
+let active, hovered, focused;
+function track() {
+  const link=hovered || focused || active;
+  if (!link || !desktop.matches) {
+    tracker.classList.remove('on');
+    return;
+  }
+  const x=link.offsetLeft-13, width=link.offsetWidth+26;
+  tracker.style.transform='translateX('+x+'px)';
+  tracker.style.width=width+'px';
+  tracker.classList.add('on');
+}
+for (const [link] of sections) {
+  link.addEventListener('pointerenter', e=>{
+    if (e.pointerType==='mouse') {hovered=link;track()}
+  });
+  link.addEventListener('focus', ()=>{
+    if (link.matches(':focus-visible')) {focused=link;track()}
+  });
+  link.addEventListener('blur', ()=>{focused=null;track()});
+}
+menu.addEventListener('pointerleave',()=>{hovered=null;track()});
 function updateNavigation() {
-  header.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))));
-  header.classList.toggle('raised', scrollY > 4);
-  const line = header.offsetHeight + 75;
-  for (const [link, section] of sections) {
-    const box = section.getBoundingClientRect();
-    if (box.top <= line && box.bottom > line && scrollY+innerHeight < document.documentElement.scrollHeight-5)
-      link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
+  const extent=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const read=Math.min(1,Math.max(0,scrollY/extent));
+  const line=header.offsetHeight+Math.min(145,innerHeight*.18);
+  let next=null;
+  if (read<.999) {
+    for (const [link,section] of sections) {
+      const box=section.getBoundingClientRect();
+      if (box.top<=line && box.bottom>line) {next=link;break}
+    }
+  }
+  progress.style.transform='translateX('+((read-1)*100)+'%)';
+  header.classList.toggle('raised',scrollY>4);
+  if (next!==active) {
+    active?.removeAttribute('aria-current');
+    active=next;
+    active?.setAttribute('aria-current','location');
+    track();
   }
 }
+function measureNavigation(){hovered=null;updateNavigation();track()}
 addEventListener('scroll', updateNavigation, {passive:true});
-addEventListener('resize', updateNavigation);
+addEventListener('resize', measureNavigation);
+document.fonts.ready.then(measureNavigation);
 updateNavigation();
 if ('IntersectionObserver' in window) {
   const reveal = new IntersectionObserver(entries => {
@@ -52,7 +88,7 @@ if ('IntersectionObserver' in window) {
       }
     }
   }, {threshold:0.025});
-  document.querySelectorAll('article[data-reveal], .split h2, .about-text, .skills-list>div, .history a, .outro, footer').forEach(el => reveal.observe(el));
+  document.querySelectorAll('.section-head, .trace, article[data-reveal], .split h2, .about-text, .skills-list>div, .history a, .outro, footer').forEach(el => reveal.observe(el));
 }
 
 // Load full-size repository images only when a visitor opens the viewer.

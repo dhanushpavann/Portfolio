@@ -136,7 +136,7 @@
   gl.enableVertexAttribArray(0);
   const el=s=>document.querySelector(s), art=el('.art'), dialog=el('dialog');
   const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  let paused=reduced.matches, frozenY=scrollY, frame=0, clock=0, last=0, lastY=-1;
+  let paused=reduced.matches, frozenY=scrollY, frame=0, clock=0, last=0, lastY=-1, surge=0;
   let x=0,y=0,dx=0,dy=0,width,height,dpr,box,work,about,contact,bottom;
   const clamp=n=>Math.min(1,Math.max(0,n));
   const ease=n=>{const k=clamp(n);return k*k*(3-2*k)};
@@ -159,6 +159,9 @@
   }
   function draw(){
     const pageY=scrollY, top=paused?frozenY:pageY, center=top+height*.52;
+    // Let the strands brighten with a swipe and settle as the page slows.
+    const speed=lastY<0 || paused ? 0 : clamp(Math.abs(pageY-lastY)/34);
+    surge=paused ? 0 : surge+(speed-surge)*(speed>surge ? .28 : .095);
     lastY=pageY;
     const mobile=width<=880?1:0;
     const intro=ease(top/Math.max(work*.89,1));
@@ -169,7 +172,7 @@
     const axis=vertical*(1-ending);
     const pathY=(1-intro)*Math.min(.92,(work-63)/height)+intro*(.56+.21*ending);
     const spine=.068+middle*(mobile ? .03:.118);
-    const energy=(mobile ? .46:.51)+axis*(mobile ? .04:.24)+ending*.18;
+    const energy=(mobile ? .46:.51)+axis*(mobile ? .04:.24)+ending*.18+surge*.29;
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.viewport(0,0,canvas.width,canvas.height);
     if(field){
@@ -187,6 +190,7 @@
     if(pageY<box.top+box.height && pageY+height>box.top){
       gl.viewport(Math.round(box.left*dpr),Math.round((height-box.top-box.height+pageY)*dpr),Math.round(box.width*dpr),Math.round(box.height*dpr));
       bind(hero,box.width*dpr/(compact?535:670));
+      gl.uniform2f(hero.turn,x+intro*.52,y-intro*.28);
       gl.drawArrays(gl.POINTS,0,hero.count);
     }
   }
