@@ -2,7 +2,7 @@
 :root{color-scheme:dark;--bg:#09090d;--text:#f6f5fb;--soft:#b1b0bf;--lilac:#bca5ff;--line:#27272f;--gutter:clamp(24px,7.6vw,140px);--bar:84px;font:100%/1.55 Geist,Arial,sans-serif;color:var(--text);background:var(--bg);scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,ul,dl,dd{margin:0}
-body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{isolation:isolate;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a,button{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 button{border:0;background:none;cursor:pointer;padding:0;font:inherit}
 ::selection{color:#08080c;background:#c9baff}
@@ -53,7 +53,7 @@ h1{font-size:clamp(3.25rem,6.13vw,5.65rem);line-height:1.025;font-weight:540;let
 .visual{position:absolute;inset:0 -2% 0 49%;display:grid;place-items:center}
 .art{position:absolute;mix-blend-mode:screen;width:115%;aspect-ratio:1.13;top:49%;left:52%;transform:translate(-50%,-50%)}
 .art:before{content:'';position:absolute;inset:-14%;background:radial-gradient(ellipse at 51% 51%,#43267b45,transparent 61%),radial-gradient(ellipse at 58% 40%,#3a216a29,transparent 54%);z-index:-1}
-canvas{display:block;mix-blend-mode:screen;width:100%;height:100%;mask-image:radial-gradient(ellipse,#000 53%,transparent 72%)}
+
 .motion{justify-content:center;position:absolute;bottom:8%;right:4%;color:#c6c2d7;border:1px solid #ffffff26;border-radius:50%;width:38px;height:38px;background:#ffffff04;transition:color .2s,border .2s;z-index:2}
 .motion .icon{stroke-width:2.1}
 .motion:hover{border-color:#ad92f4;color:white}
@@ -292,3 +292,21 @@ dialog::backdrop{background:#040406db;backdrop-filter:blur(8px)}
 .teaser p{display:flex;align-items:center;gap:.48rem;padding:.38rem .8rem;font-size:.9rem;line-height:1.45;color:#d5c6ff;border:1px solid #c7acff3b;border-radius:50px;background:#bda0ff0b}
 .teaser .icon{width:16px;height:16px}
 @media(max-width:700px){.upcoming{min-height:clamp(13rem,54vw,18rem)}.teaser{padding:2.7rem 0 3.3rem;gap:.88rem}.teaser h3{font-size:clamp(2.05rem,8.5vw,2.8rem)}}
+
+/* Shared motion layer. Content and controls remain native HTML. */
+#flow{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;animation:appear .7s ease-out both}
+.motion{position:fixed;right:clamp(16px,2.6vw,45px);bottom:max(env(safe-area-inset-bottom),24px);z-index:8;backdrop-filter:blur(10px);background:#11101dab}
+.progress{position:absolute;inset:auto 0 -1px;height:1px;background:linear-gradient(90deg,#9070ec,#decaff);transform-origin:left;transform:scaleX(var(--read,0))}
+footer{padding-right:3.2rem}
+@media(max-width:700px){.motion{bottom:16px;right:12px}footer{padding-right:2.35rem}}
+@media(prefers-reduced-motion:no-preference){
+ .skills-list dt{transition:color .26s}
+ .skills-list dt span{transition:transform .3s}
+ .skills-list>div:hover dt span{transform:translateY(-2px) scale(1.1)}
+ .skills-list>div:hover dt{color:#c9b3ff}
+ .projects .reveal:nth-child(even),.skills-list .reveal:nth-child(even),.history .reveal:nth-child(even){animation-delay:60ms}
+ .outro.reveal .actions{animation:arrive .62s .1s ease-out backwards}
+ .ink{background-size:180% 100%;animation:light 7s ease-in-out infinite alternate}
+ @keyframes light{to{background-position:100% 50%}}
+ body:has(.motion.still) .ink,body:has(dialog[open]) .ink{animation-play-state:paused}
+}

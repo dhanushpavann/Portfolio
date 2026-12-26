@@ -30,6 +30,7 @@ matchMedia('(max-width:880px)').addEventListener('change', () => setMenu(false))
 const header = get('header');
 const sections = [...menu.querySelectorAll('a')].map(link => [link, get(link.hash)]);
 function updateNavigation() {
+  header.style.setProperty('--read',Math.min(1,Math.max(0,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))));
   header.classList.toggle('raised', scrollY > 4);
   const line = header.offsetHeight + 75;
   for (const [link, section] of sections) {
@@ -51,7 +52,7 @@ if ('IntersectionObserver' in window) {
       }
     }
   }, {threshold:0.025});
-  document.querySelectorAll('[data-reveal]').forEach(el => reveal.observe(el));
+  document.querySelectorAll('article[data-reveal], .split h2, .about-text, .skills-list>div, .history a, .outro, footer').forEach(el => reveal.observe(el));
 }
 
 // Load full-size repository images only when a visitor opens the viewer.

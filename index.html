@@ -14,6 +14,10 @@
   <noscript><style>.art{background:center / contain no-repeat url(assets/form.webp)}</style></noscript>
 </head>
 <body id="top">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" fill="currentColor" d="M8 5v14l11-7Z"/></svg>
+        </button>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.68 22.6c.58.1.8-.25.8-.56l-.02-2.16c-3.23.7-3.91-1.36-3.91-1.36-.52-1.35-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.76 2.71 1.25 3.38.95.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .97-.31 3.19 1.19a11.03 11.03 0 0 1 5.8 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.3 5.73.42.36.79 1.07.79 2.15 0 1.55-.02 2.8-.02 3.18 0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
     <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.8 1.5a1.7 1.7 0 0 1 1.7 1.7v17.6a1.7 1.7 0 0 1-1.7 1.7H3.2a1.7 1.7 0 0 1-1.7-1.7V3.2a1.7 1.7 0 0 1 1.7-1.7zM6.3 4.35a1.91 1.91 0 1 0 0 3.82 1.91 1.91 0 0 0 0-3.82zM4.65 19.5h3.28V9.45H4.65zm5.44-10.05V19.5h3.25v-5.2c0-1.32.25-2.62 1.9-2.62 1.61 0 1.64 1.51 1.64 2.7v5.12h3.26v-5.77c0-2.83-.61-4.54-3.64-4.54-1.39 0-2.56.76-3.04 1.56h-.05v-1.3z" fill-rule="evenodd"/></symbol>
@@ -29,6 +33,7 @@
   </svg>
   <a class="skip" href="#main">Skip to content</a>
   <header>
+    <div class="progress" aria-hidden="true"></div>
     <div class="wrap bar">
       <a class="brand" href="#top"><img width="44" height="34" src="assets/mark.svg" alt="">Dhanush Pavan</a>
       <nav id="menu" aria-label="Main">
@@ -52,10 +57,8 @@
         </div>
       </div>
       <div class="visual">
-        <div class="art"><canvas aria-hidden="true" width="900" height="820"></canvas></div>
-        <button class="motion" type="button" aria-label="Pause animation" title="Pause animation" hidden>
-          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path class="pause" d="M9 6v12M15 6v12"/><path class="play" fill="currentColor" d="M8 5v14l11-7Z"/></svg>
-        </button>
+        <div class="art"></div>
+        
       </div>
     </section>
     <section class="wrap work" id="projects" aria-labelledby="projects-h">
