@@ -73,15 +73,9 @@
       </div>
       <div class="projects">
         <article class="upcoming" data-reveal>
+          <canvas data-drawing="terrain" aria-hidden="true" width="1" height="1"></canvas>
+          <canvas data-drawing="network" aria-hidden="true" width="1" height="1"></canvas>
           <div class="teaser">
-            <svg class="mesh" viewBox="0 0 250 84" fill="none" aria-hidden="true">
-              <g stroke="#aa90f9" opacity=".42"><path d="M-48 42H34L79 17L125 42L171 17L216 42H298 M-48 42H34L79 67L125 42L171 67L216 42H298 M34 42H216"/></g>
-              <path class="packet" pathLength="100" d="M-48 42H34L79 17L125 42L171 17L216 42H298"/>
-              <path class="packet" pathLength="100" d="M-48 42H34L79 67L125 42L171 67L216 42H298"/>
-              <path class="packet" pathLength="100" d="M34 42H216"/>
-              <g fill="#2a2043" stroke="#c5afff" stroke-width="1.6"><circle cx="34" cy="42" r="3.4"/><circle cx="79" cy="17" r="3.4"/><circle cx="79" cy="42" r="3.4"/><circle cx="79" cy="67" r="3.4"/><circle cx="125" cy="42" r="5"/><circle cx="171" cy="17" r="3.4"/><circle cx="171" cy="42" r="3.4"/><circle cx="171" cy="67" r="3.4"/><circle cx="216" cy="42" r="3.4"/></g>
-              <circle class="core" fill="#efdeff" cx="125" cy="42" r="3.5"/>
-            </svg>
             <h3>Capstone Project</h3>
             <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 6.6v5.6l3.6 2"/></svg>Coming soon</p>
           </div>
@@ -127,7 +121,7 @@
         <path class="signal" pathLength="100" d="M3 14H56L66 4H108L118 14H208"/>
         <g fill="#bea7fc"><circle cx="3" cy="14" r="2.5"/><circle cx="73" cy="24" r="2"/><circle cx="108" cy="4" r="2"/><circle cx="208" cy="14" r="2.5"/></g>
       </svg>
-      <h2>About me<span>.</span></h2>
+      <div class="caption-art"><h2>About me<span>.</span></h2><canvas data-drawing="chip" aria-hidden="true" width="1" height="1"></canvas></div>
       <div class="about-text">
         <p>I’m Dhanush Pavan, an AI/ML engineer based in Hyderabad. I graduated in July 2026 with a B.Tech in Artificial Intelligence and Machine Learning.</p>
         <p>My favorite part of ML is turning a notebook into something people can use. I’ve built a web app for insurance predictions and a desktop tool that helps explain unusual log entries.</p>
@@ -139,9 +133,9 @@
         <path class="signal" pathLength="100" d="M3 14H56L66 4H108L118 14H208"/>
         <g fill="#bea7fc"><circle cx="3" cy="14" r="2.5"/><circle cx="73" cy="24" r="2"/><circle cx="108" cy="4" r="2"/><circle cx="208" cy="14" r="2.5"/></g>
       </svg>
-      <h2>Skills<span>.</span></h2>
+      <div class="caption-art"><h2>Skills<span>.</span></h2><canvas data-drawing="model" aria-hidden="true" width="1" height="1"></canvas></div>
       <dl class="skills-list">
-        <div><dt><span aria-hidden="true">🤖</span>AI / ML</dt>
+        <div><dt><span aria-hidden="true">🤖</span>AI / ML<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="0"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-python"/></svg></span><span>Python</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-pytorch"/></svg></span><span>PyTorch</span></li>
@@ -159,7 +153,7 @@
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-googlegemini"/></svg></span><span>Gemini API</span></li>
           </ul></dd>
         </div>
-        <div><dt><span aria-hidden="true">💻</span>Languages</dt>
+        <div><dt><span aria-hidden="true">💻</span>Languages<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="1"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-python"/></svg></span><span>Python</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-go"/></svg></span><span>Go</span></li>
@@ -171,7 +165,7 @@
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-gnubash"/></svg></span><span>Bash</span></li>
           </ul></dd>
         </div>
-        <div><dt><span aria-hidden="true">🌐</span>Full-Stack</dt>
+        <div><dt><span aria-hidden="true">🌐</span>Full-Stack<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="2"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-react"/></svg></span><span>React</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-nodedotjs"/></svg></span><span>Node.js</span></li>
@@ -182,7 +176,7 @@
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-restapis"/></svg></span><span>REST APIs</span></li>
           </ul></dd>
         </div>
-        <div><dt><span aria-hidden="true">🗄️</span>Databases</dt>
+        <div><dt><span aria-hidden="true">🗄️</span>Databases<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="3"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-mongodb"/></svg></span><span>MongoDB</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-postgresql"/></svg></span><span>PostgreSQL</span></li>
@@ -191,7 +185,7 @@
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-redis"/></svg></span><span>Redis</span></li>
           </ul></dd>
         </div>
-        <div><dt><span aria-hidden="true">☁️</span>DevOps &amp; Cloud</dt>
+        <div><dt><span aria-hidden="true">☁️</span>DevOps &amp; Cloud<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="4"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 128 128"><use href="#tech-docker"/></svg></span><span>Docker</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-kubernetes"/></svg></span><span>Kubernetes</span></li>
@@ -205,7 +199,7 @@
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-terraform"/></svg></span><span>Terraform</span></li>
           </ul></dd>
         </div>
-        <div><dt><span aria-hidden="true">🛠️</span>Tools</dt>
+        <div><dt><span aria-hidden="true">🛠️</span>Tools<canvas data-drawing="model" aria-hidden="true" width="1" height="1" data-mini="5"></canvas></dt>
           <dd><ul class="skill-grid" role="list">
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-git"/></svg></span><span>Git</span></li>
             <li class="skill"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#tech-github"/></svg></span><span>GitHub</span></li>
@@ -223,7 +217,7 @@
         <path class="signal" pathLength="100" d="M3 14H56L66 4H108L118 14H208"/>
         <g fill="#bea7fc"><circle cx="3" cy="14" r="2.5"/><circle cx="73" cy="24" r="2"/><circle cx="108" cy="4" r="2"/><circle cx="208" cy="14" r="2.5"/></g>
       </svg>
-      <h2>Project<br> experience<span>.</span></h2>
+      <div class="caption-art"><h2>Project<br> experience<span>.</span></h2><canvas data-drawing="stack" aria-hidden="true" width="1" height="1"></canvas></div>
       <div class="history">
         <a href="https://github.com/dhanushpavann/Prometheus-Grafana-Minikube" target="_blank" rel="noopener">
           <h3>Monitoring on Kubernetes</h3><p>Containerized a Flask app on Minikube and connected its metrics to Prometheus and Grafana dashboards.</p><svg class="icon"><use href="#github"/></svg>
@@ -243,6 +237,8 @@
         <g fill="#bea7fc"><circle cx="3" cy="14" r="2.5"/><circle cx="73" cy="24" r="2"/><circle cx="108" cy="4" r="2"/><circle cx="208" cy="14" r="2.5"/></g>
       </svg>
       <div class="wrap">
+        <canvas data-drawing="orbit" aria-hidden="true" width="1" height="1" class="west"></canvas>
+        <canvas data-drawing="orbit" aria-hidden="true" width="1" height="1" class="east"></canvas>
         <h2>Let’s <span class="ink">connect.</span></h2>
         <div class="actions">
           <a class="pill primary" href="https://www.linkedin.com/in/dhanush-pavan" target="_blank" rel="noopener"><svg class="icon"><use href="#linkedin"/></svg>LinkedIn</a>

@@ -282,7 +282,6 @@ dialog::backdrop{background:#040406db;backdrop-filter:blur(8px)}
 /* Reserved for Capstone Project */
 .upcoming{isolation:isolate;justify-content:center;align-items:center;min-height:clamp(17rem,44vw,26rem);border-color:#373047;background:radial-gradient(ellipse 66% 85% at 50% 125%,#8454df80,transparent),linear-gradient(135deg,#14131f,#0e0d16 55%,#181326)}
 .upcoming:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(#b99aff63 .85px,transparent 1px) center / 17px 17px;mask-image:radial-gradient(ellipse at 50% 46%,transparent 16%,#000 84%)}
-.upcoming:after{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 95% 61% at 50% 124%,transparent 80%,#bb9cfc2b 80.4%,transparent 80.8%,transparent 86%,#bb9cfc22 86.4%,transparent 86.8%,transparent 92%,#bb9cfc17 92.4%,transparent 92.8%,transparent 98%,#bb9cfc0f 98.4%,transparent 98.8%);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 75%,transparent)}
 .teaser{display:grid;justify-items:center;gap:1.2rem;padding:2.5rem 0 3.7rem}
 .teaser h3{font-size:clamp(2rem,3.4vw,3.4rem);letter-spacing:-.055em;line-height:1.1;font-weight:520;background:linear-gradient(115deg,#faf8ff,#cbb8ff);background-clip:text;-webkit-background-clip:text;color:transparent}
 .teaser p{display:flex;align-items:center;gap:.48rem;padding:.38rem .8rem;font-size:.9rem;line-height:1.45;color:#d5c6ff;border:1px solid #c7acff3b;border-radius:50px;background:#bda0ff0b}
@@ -332,28 +331,19 @@ header.raised{background:#0c0b12e6}
 .work,.split,.outro{position:relative}
 .trace{position:absolute;left:0;top:-1px;transform:translateY(-50%);width:clamp(122px,15vw,204px);height:auto;pointer-events:none}
 .outro .trace{left:max(var(--gutter),50% - 616px)}
-.signal,.packet{stroke:#dfcaff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:12 108;stroke-dashoffset:15}
+.signal{stroke:#dfcaff;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:12 108;stroke-dashoffset:15}
 .trace.reveal{animation:none}
 .teaser{position:relative;translate:0 10px}
-.mesh{position:absolute;top:0;left:50%;transform:translate(-50%,-44%);width:clamp(110px,12.5vw,180px);height:auto;mask-image:linear-gradient(90deg,transparent,#000 14% 86%,transparent)}
-.mesh .packet{stroke-width:2;stroke:#cfb8ff}
-.mesh .core{transform-origin:125px 42px}
 @media(max-width:700px){
- .mesh{width:clamp(96px,26vw,128px);transform:translate(-50%,-28%)}
  .teaser{translate:0 8px}
 }
 @media(prefers-reduced-motion:no-preference){
  @keyframes send{from{stroke-dashoffset:14}to{stroke-dashoffset:-103}}
- @keyframes activity{0%,40%,100%{transform:scale(.8);opacity:.45}15%{transform:scale(1.5);opacity:1}}
  @keyframes lift{from{opacity:0;transform:translateY(26px) scale(.98)}}
  @keyframes row{from{opacity:0;transform:translateX(14px)}}
  @keyframes connect{from{transform:scaleX(0);opacity:.1}to{transform:scaleX(1);opacity:1}}
  @keyframes cursor{0%,38%{opacity:0;transform:translateY(-.22em)}60%{opacity:1;transform:translateY(.02em)}80%{opacity:.45}100%{opacity:1;transform:none}}
  .trace.reveal .signal{animation:send 1.2s cubic-bezier(.4,0,.22,1) both}
- .upcoming.reveal .packet{animation:send 3.25s linear infinite}
- .mesh .packet:nth-of-type(2){animation-delay:-1.1s}
- .mesh .packet:nth-of-type(3){animation-delay:-2.2s}
- .upcoming.reveal .core{animation:activity 1.08s ease-in-out -.2s infinite}
  article.reveal{animation-name:lift}
  .history .reveal{animation-name:row}
  .skills-list>div+div,.history a+a{position:relative;border-color:transparent}
@@ -368,20 +358,18 @@ header.raised{background:#0c0b12e6}
   @keyframes emerge{from{transform:perspective(900px) translateY(34px) rotateX(5deg) scale(.94);opacity:.52}75%{transform:perspective(900px) translateY(-2px) rotateX(0) scale(1.005);opacity:1}to{transform:perspective(900px) translateY(0) rotateX(0) scale(1);opacity:1}}
   @keyframes drift{from{translate:0 2.4%;scale:.97}to{translate:0 -2.4%;scale:1}}
   @keyframes floatTitle{from{translate:0 12px}to{translate:0 -7px}}
-  @keyframes horizon{from{translate:0 7%;opacity:.5}to{translate:0 -3%;opacity:1}}
   .projects article.reveal{animation:emerge linear both;animation-timeline:view();animation-range:entry 0% entry 61%}
   .projects .screens{animation:drift linear both;animation-timeline:view()}
-  .upcoming:after{animation:horizon linear both;animation-timeline:view()}
   .split h2{align-self:start;animation:floatTitle linear both;animation-timeline:view()}
   .trace{view-timeline-name:--trace}
   .trace.reveal .signal{animation:send linear both;animation-timeline:--trace;animation-range:cover 0% cover 75%}
  }
- body:has(.motion.still) :is(.mesh *, .trace .signal,.projects article.reveal,.screens,.split h2,.upcoming:after),body:has(dialog[open]) .mesh *{animation-play-state:paused}
+ body:has(.motion.still) :is(.trace .signal,.projects article.reveal,.screens,.split h2){animation-play-state:paused}
 }
 
 /* A scan-friendly directory of skills with room for the full labels. */
 #skills{grid-template-columns:25% minmax(0,1fr);gap:5%}
-#skills h2{position:sticky;top:calc(var(--bar) + 2.1rem);align-self:start}
+#skills h2{align-self:start}
 .skills-list{container-type:inline-size;min-width:0}
 .skills-list dt{margin:0 0 1.1rem;line-height:1.35}
 .skill-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem .9rem;padding:0;list-style:none}
@@ -438,3 +426,51 @@ header.raised{background:#0c0b12e6}
  dialog[open]{animation:popIn .34s ease-out backwards}
  body:has(.motion.still) :is(.pop,.mark svg,.skills-list dt,dialog){animation:none}
 }
+
+/* The illustrations have reserved space; sizing the backing store never
+   causes a layout shift. The headings remain normal, selectable text. */
+[data-drawing]{display:block;pointer-events:none;max-width:100%;height:auto}
+.caption-art{position:relative;align-self:start;min-width:0}
+.caption-art canvas{background:radial-gradient(ellipse closest-side,#6c40bd2b,#1b133d16 70%,transparent)}
+#about canvas{width:min(96%,352px);aspect-ratio:36/17;margin:clamp(1.55rem,2.6vw,2.8rem) 0 0 -1%}
+#skills .caption-art{position:sticky;top:calc(var(--bar) + 2.1rem)}
+#skills h2{position:static}
+#skills .caption-art canvas{aspect-ratio:1;width:min(100%,35vh);margin:1.5rem 0 0 -.55rem;background:radial-gradient(ellipse closest-side,#1b1237da,#1b143570 68%,transparent)}
+[data-mini]{display:none}
+#experience canvas{width:min(100%,436px);aspect-ratio:400/268;margin-top:1.4rem}
+[data-drawing="terrain"]{position:absolute;bottom:-1px;left:0;width:100%;height:31%;z-index:-1;mask-image:linear-gradient(transparent,#000 28%)}
+[data-drawing="orbit"]{position:absolute;top:50%;translate:0 -50%;width:clamp(98px,14.5vw,228px);aspect-ratio:1;opacity:.92}
+.west{left:7%}
+.east{right:7%;transform:scaleX(-1)}
+@media(max-width:880px){
+ .caption-art{display:flex;justify-content:space-between;align-items:center;gap:.35rem}
+ #skills .caption-art{position:static}
+ #skills .caption-art canvas{display:none}
+ #about canvas{margin:0;width:clamp(104px,37vw,215px)}
+ #experience canvas{margin:0;width:clamp(128px,39vw,290px)}
+ #experience .caption-art br{display:block}
+ .skills-list>div{position:relative}
+ [data-mini]{display:block;position:absolute;width:3.3rem;aspect-ratio:1;right:.2rem;top:-.85rem}
+ .skills-list>div+div [data-mini]{top:calc(1.8rem - .85rem)}
+ .skills-list dt{padding-right:3.5rem}
+}
+@media(max-width:700px){
+ .skills-list>div+div [data-mini]{top:.6rem}
+ [data-drawing="orbit"]{width:min(19vw,78px);top:2.8rem}
+ .west{left:10%}.east{right:10%}
+}
+@media(max-width:390px){
+ #experience .caption-art h2{font-size:clamp(1.65rem,8vw,2rem)}
+ #about .caption-art h2{font-size:clamp(1.75rem,8.2vw,2rem)}
+ #about canvas{width:34vw}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes assemble{from{opacity:0;scale:.76;translate:0 13px}68%{opacity:1;scale:1.025;translate:0 -1px}to{opacity:1;scale:1;translate:none}}
+ .caption-art.reveal{animation:none}
+ .caption-art.reveal canvas{animation:assemble .77s .08s cubic-bezier(.15,.7,.32,1) backwards}
+ body:has(.motion.still) .caption-art.reveal canvas{animation:none}
+}
+
+[data-drawing="network"]{position:absolute;width:78%;max-width:390px;height:27%;top:7%;left:50%;translate:-50% 0}
+@media(max-width:700px){.upcoming{min-height:clamp(17.5rem,65vw,22rem)}}
+@media(max-width:520px){#experience .caption-art{display:block}#experience .caption-art br{display:none}#experience canvas{width:min(100%,300px);margin:1.3rem auto 0}}
